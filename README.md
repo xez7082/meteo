@@ -1,8 +1,10 @@
-# 🌤️ Météo HA - Glassmorphism Dashboard
+# 🌤️ Nexus Météo
 
 [![Discord](https://img.shields.io/discord/1586764429154975865?color=7289da&logo=discord&logoColor=white)](https://discord.gg/KV7V337FuM)
 
 > 💬 **Une question, une idée, un bug ?** Rejoignez le Discord Nexus : https://discord.gg/KV7V337FuM
+
+*Anciennement « Météo HA ».*
 
 Une interface météo interactive et ultra-moderne pour **Home Assistant**, utilisant les principes du **Glassmorphism**. Cette carte offre un rendu visuel dynamique en temps réel avec des effets de particules (pluie, neige, étoiles) basés sur l'état de vos capteurs.
 
