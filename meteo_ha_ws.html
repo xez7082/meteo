@@ -161,20 +161,20 @@ html,body{width:100%;height:500px;overflow:hidden;background:#030303}
 const DEFAULTS={
   weather:'weather.pirateweather',uv:'sensor.colmar_uv',
   rain:'sensor.colmar_daily_precipitation',moon:'sensor.phase_de_la_lune_fr',
-  ng:'sensor.niveau_gramine_sainte_croix_en_plaine',
-  nb:'sensor.niveau_bouleau_sainte_croix_en_plaine',
-  na:'sensor.niveau_ambroisie_sainte_croix_en_plaine',
-  nu:'sensor.niveau_aulne_sainte_croix_en_plaine',
-  nr:'sensor.niveau_armoise_sainte_croix_en_plaine',
-  no:'sensor.niveau_olivier_sainte_croix_en_plaine',
-  cg:'sensor.concentration_gramine_sainte_croix_en_plaine',
-  cb:'sensor.concentration_bouleau_sainte_croix_en_plaine',
-  ca:'sensor.concentration_ambroisie_sainte_croix_en_plaine',
-  cu:'sensor.concentration_aulne_sainte_croix_en_plaine',
-  crr:'sensor.concentration_armoise_sainte_croix_en_plaine',
-  co:'sensor.concentration_olivier_sainte_croix_en_plaine',
-  qp:'sensor.qualite_globale_pollen_sainte_croix_en_plaine',
-  qa:'sensor.qualite_globale_sainte_croix_en_plaine',
+  ng:'sensor.niveau_gramine_*',
+  nb:'sensor.niveau_bouleau_*',
+  na:'sensor.niveau_ambroisie_*',
+  nu:'sensor.niveau_aulne_*',
+  nr:'sensor.niveau_armoise_*',
+  no:'sensor.niveau_olivier_*',
+  cg:'sensor.concentration_gramine_*',
+  cb:'sensor.concentration_bouleau_*',
+  ca:'sensor.concentration_ambroisie_*',
+  cu:'sensor.concentration_aulne_*',
+  crr:'sensor.concentration_armoise_*',
+  co:'sensor.concentration_olivier_*',
+  qp:'sensor.qualite_globale_pollen_*',
+  qa:'sensor.qualite_globale_*',
 };
 function getCfg(){try{return{...DEFAULTS,...JSON.parse(localStorage.getItem('ha_cfg')||'{}')};}catch(e){return{...DEFAULTS};}}
 function showCfg(){const c=getCfg();Object.keys(DEFAULTS).forEach(k=>{const el=document.getElementById('e-'+k);if(el)el.value=c[k]||'';});document.getElementById('cfg').style.display='block';}
@@ -437,6 +437,8 @@ async function fetchStates(ids){
   log('États…');
   const all=await new Promise((res,rej)=>{const id=msgId++;pending[id]={resolve:res,reject:rej};wsSend({id,type:'get_states'});});
   const S={};all.forEach(s=>{if(ids.includes(s.entity_id))S[s.entity_id]=s;});
+  /* « sensor.niveau_gramine_* » : première entité qui commence ainsi, quelle que soit la commune */
+  ids.forEach(p=>{if(!p||!p.endsWith('*'))return;const d=p.slice(0,-1);const f=all.find(s=>s.entity_id.startsWith(d)&&(d.includes('pollen')||!s.entity_id.includes('_pollen_')));if(f)S[p]=f;});
   log('Entités: '+Object.keys(S).length+'/'+ids.length);return S;
 }
 async function fetchForecast(eid){
